@@ -41,7 +41,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class ReportComponent {
   item = { itemName: '', status: 'Lost', location: '', date: '', description: '' };
-  serverUrl = 'http://localhost:5000'; // Change to Render backend URL before deploying frontend
+  serverUrl = 'https://findit-lostandfound.onrender.com';
 
   async submitReport() {
     await fetch(`${this.serverUrl}/reports`, {

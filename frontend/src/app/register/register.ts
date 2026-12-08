@@ -37,7 +37,7 @@ export class RegisterComponent {
   email = '';
   password = '';
   error = '';
-  serverUrl = 'http://localhost:5000';
+  serverUrl = 'https://findit-lostandfound.onrender.com';
 
   async register() {
     const res = await fetch(`${this.serverUrl}/register`, {

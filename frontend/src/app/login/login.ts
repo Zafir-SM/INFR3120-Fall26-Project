@@ -32,7 +32,7 @@ export class LoginComponent {
     email = '';
   password = '';
   error = '';
-  serverUrl = 'http://localhost:5000';
+  serverUrl = 'https://findit-lostandfound.onrender.com';
 
   async login() {
     const res = await fetch(`${this.serverUrl}/login`, {
