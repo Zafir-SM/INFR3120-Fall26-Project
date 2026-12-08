@@ -1,7 +1,7 @@
 // Loads environment variables from env.env, connects to MongoDB Atlas, and handles auth + CRUD routes.
 
 const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, 'env.env') }); // Reads connection string from env.env
+require('dotenv').config({ path: path.join(__dirname, 'env.env') });
 
 const express = require('express');
 const mongoose = require('mongoose');
@@ -11,16 +11,16 @@ const User = require('./models/User');
 const Report = require('./models/Report');
 
 const app = express();
-app.use(cors()); // Allows the separate Angular frontend to send requests
+app.use(cors());
 app.use(express.json());
 
-// Connect to MongoDB Atlas using MONGO_URI
+// Connect to MongoDB Atlas
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log('Connected to MongoDB Atlas'))
   .catch((err) => console.error('MongoDB error:', err));
 
-// REGISTER: Save new user account to MongoDB
+// REGISTER
 app.post('/register', async (req, res) => {
   const existing = await User.findOne({ email: req.body.email });
   if (existing) return res.status(400).json({ message: 'Email already registered.' });
@@ -29,7 +29,7 @@ app.post('/register', async (req, res) => {
   res.json(user);
 });
 
-// LOGIN: Verify email and password in MongoDB
+// LOGIN
 app.post('/login', async (req, res) => {
   const user = await User.findOne({ email: req.body.email, password: req.body.password });
   if (!user) return res.status(401).json({ message: 'Invalid email or password.' });
@@ -37,20 +37,21 @@ app.post('/login', async (req, res) => {
   res.json(user);
 });
 
-// READ ALL REPORTS
+// READ ALL REPORTS (Public: anyone can view)
 app.get('/reports', async (req, res) => {
   const reports = await Report.find().sort({ _id: -1 });
   res.json(reports);
 });
 
-// READ ONE REPORT (used by Edit page)
+// READ ONE REPORT (for Edit page)
 app.get('/reports/:id', async (req, res) => {
   const report = await Report.findById(req.params.id);
   res.json(report);
 });
 
-// CREATE REPORT
+// CREATE REPORT (Protected: requires loggedIn flag)
 app.post('/reports', async (req, res) => {
+  if (!req.body.loggedIn) return res.status(401).json({ message: 'Login required.' });
   const created = await Report.create(req.body);
   res.json(created);
 });
