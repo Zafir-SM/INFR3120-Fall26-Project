@@ -2,25 +2,21 @@
   "name": "infr3120-fall26-project",
   "version": "0.0.0",
   "private": true,
+  "main": "app.js",
   "scripts": {
-    "start": "node ./bin/www"
+    "start": "node app.js"
   },
   "dependencies": {
-    "@angular/common": "^22.3.2",
-    "@angular/core": "^22.3.2",
-    "@angular/forms": "^22.3.2",
-    "@angular/platform-browser": "^22.3.2",
-    "@angular/router": "^22.3.2",
     "bootstrap": "^5.3.9",
     "cookie-parser": "~1.4.4",
-    "cors": "^2.8.6",
+    "cors": "^2.8.5",
     "debug": "~2.6.9",
-    "dotenv": "^18.0.10",
+    "dotenv": "^16.4.5",
     "ejs": "~2.6.1",
     "express": "~4.16.1",
-    "express-session": "^1.19.0",
+    "express-session": "^1.18.0",
     "http-errors": "~1.6.3",
-    "mongoose": "^9.13.2",
+    "mongoose": "^8.0.0",
     "morgan": "~1.9.1"
   }
 }
