@@ -1,5 +1,4 @@
-// frontend/src/app/edit/edit.ts
-// Protected Edit page: redirects to /login if logged out; otherwise loads and updates the report in MongoDB.
+// Protected Edit page: redirects to /login if logged out; otherwise loads and updates the report.
 
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -42,22 +41,25 @@ import { FormsModule } from '@angular/forms';
 export class EditComponent implements OnInit {
   id = '';
   item: any = { itemName: '', status: 'Lost', location: '', date: '', description: '' };
-  serverUrl = 'http://localhost:5000'; // Change to Render backend URL before deploying frontend
+  serverUrl = 'https://findit-lostandfound.onrender.com';
 
   async ngOnInit() {
-    // Protect Edit page: redirect to login if user is not signed in
     if (!localStorage.getItem('userName')) {
       window.location.href = '/login';
       return;
     }
 
-    // Extract the report MongoDB _id directly from the browser URL (/edit/<id>)
     this.id = window.location.pathname.split('/').pop() || '';
     const res = await fetch(`${this.serverUrl}/reports/${this.id}`);
     this.item = await res.json();
   }
 
   async saveChanges() {
+    if (!localStorage.getItem('userName')) {
+      window.location.href = '/login';
+      return;
+    }
+
     await fetch(`${this.serverUrl}/reports/${this.id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },

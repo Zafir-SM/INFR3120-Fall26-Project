@@ -1,5 +1,4 @@
-// frontend/src/app/dashboard/dashboard.ts
-// Fetches all reports from MongoDB Atlas and allows Edit/Delete only when logged in.
+// Anyone can view reports; Create/Edit/Delete actions are only shown when logged in.
 
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -10,7 +9,9 @@ import { RouterLink } from '@angular/router';
   template: `
     <div class="d-flex justify-content-between align-items-center mb-3">
       <h2 class="h4 fw-bold">Campus Dashboard</h2>
-      <a routerLink="/report" class="btn btn-primary">+ Report Item</a>
+      @if (isLoggedIn) {
+        <a routerLink="/report" class="btn btn-primary">+ Report Item</a>
+      }
     </div>
 
     <table class="table table-bordered bg-white shadow-sm">
@@ -37,7 +38,6 @@ import { RouterLink } from '@angular/router';
             <td>{{ r.date }}</td>
             <td>{{ r.description }}</td>
             <td>
-              <!-- Edit and Delete are protected and only available when logged in -->
               @if (isLoggedIn) {
                 <a [routerLink]="['/edit', r._id]" class="btn btn-sm btn-outline-primary me-1">Edit</a>
                 <button (click)="deleteReport(r._id)" class="btn btn-sm btn-outline-danger">Delete</button>
@@ -53,7 +53,7 @@ import { RouterLink } from '@angular/router';
 })
 export class DashboardComponent implements OnInit {
   reports: any[] = [];
-  serverUrl = 'http://localhost:5000'; // Change to Render backend URL before deploying frontend
+  serverUrl = 'https://findit-lostandfound.onrender.com';
 
   get isLoggedIn(): boolean {
     return !!localStorage.getItem('userName');
@@ -65,6 +65,11 @@ export class DashboardComponent implements OnInit {
   }
 
   async deleteReport(id: string) {
+    if (!this.isLoggedIn) {
+      window.location.href = '/login';
+      return;
+    }
+
     await fetch(`${this.serverUrl}/reports/${id}?loggedIn=true`, { method: 'DELETE' });
     this.reports = this.reports.filter((r) => r._id !== id);
   }

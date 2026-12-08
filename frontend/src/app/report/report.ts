@@ -1,7 +1,7 @@
 // frontend/src/app/report/report.ts
-// Submits a new lost or found item report to MongoDB Atlas.
+// Protected Create page: redirects to /login if logged out; otherwise creates a report in MongoDB.
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -39,15 +39,26 @@ import { FormsModule } from '@angular/forms';
     </div>
   `
 })
-export class ReportComponent {
+export class ReportComponent implements OnInit {
   item = { itemName: '', status: 'Lost', location: '', date: '', description: '' };
   serverUrl = 'https://findit-lostandfound.onrender.com';
 
+  ngOnInit() {
+    if (!localStorage.getItem('userName')) {
+      window.location.href = '/login';
+    }
+  }
+
   async submitReport() {
+    if (!localStorage.getItem('userName')) {
+      window.location.href = '/login';
+      return;
+    }
+
     await fetch(`${this.serverUrl}/reports`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(this.item)
+      body: JSON.stringify({ ...this.item, loggedIn: true })
     });
     window.location.href = '/dashboard';
   }
