@@ -1,4 +1,3 @@
-// frontend/src/app/app.routes.ts
 // Maps each URL path to its Angular page component.
 
 import { Routes } from '@angular/router';
